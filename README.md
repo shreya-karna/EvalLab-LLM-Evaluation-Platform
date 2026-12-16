@@ -103,7 +103,7 @@ tests/         Unit tests for metrics, data, judges, and runner
 ```bash
 python -m pip install -e ".[dev]"
 pytest
-ruff check .
+ruff check --select E4,E7,E9,F .
 ```
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Licensed under MIT; see [LICENSE](LICENSE).
