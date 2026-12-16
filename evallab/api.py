@@ -22,7 +22,7 @@ def create_app() -> FastAPI:
     @app.post("/evaluate")
     def run_evaluation(request: EvaluationRequest):
         try:
-            cases=[EvaluationCase(**item.model_dump()) for item in request.cases]
+            cases=[EvaluationCase(**(item.model_dump() if hasattr(item, "model_dump") else item.dict())) for item in request.cases]
             return evaluate(cases,lambda prompt:prompt,model_name=request.model_name).to_dict()
         except ValueError as exc:
             raise HTTPException(status_code=422,detail=str(exc)) from exc
