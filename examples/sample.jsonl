@@ -1,0 +1,3 @@
+{"id":"capital-1","prompt":"What is the capital of France?","reference":"Paris","context":"Paris is the capital and largest city of France."}
+{"id":"python-1","prompt":"Name the language used for this project.","reference":"Python","context":"EvalLab is implemented in Python."}
+{"id":"hello-1","prompt":"Say hello.","reference":"Hello"}
