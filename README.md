@@ -10,6 +10,8 @@ EvalLab is a lightweight, reproducible toolkit for evaluating LLM applications. 
 - Context overlap heuristic with documented limitations
 - Callable model adapter, latency tracking, and per-case error isolation
 - LLM-as-a-judge protocol and strict normalized-score validation
+- Baseline comparison with score-drop and latency regression detection
+- Optional Streamlit dashboard for exported evaluation reports
 - CLI, optional FastAPI endpoint, example dataset, pytest suite, and CI
 
 ## Quick start
@@ -68,6 +70,8 @@ Example request body:
 {"model_name":"demo","cases":[{"id":"case-1","prompt":"What is 2 + 2?","reference":"4"}]}
 ```
 
+The optional dashboard can be launched with `python -m pip install -e ".[dashboard]"` followed by `streamlit run dashboard.py`. Upload a report produced by the CLI to inspect aggregate scores and case-level failures.
+
 The API is a local demonstration, not production-hardened. Add authentication, rate limiting, persistence, and a real provider adapter before deployment.
 
 ## Metrics and caveats
@@ -96,7 +100,8 @@ tests/         Unit tests for metrics, data, judges, and runner
 - [x] Judge protocol and CI
 - [ ] Provider adapters (hosted and local models)
 - [ ] Pairwise comparisons and confidence intervals
-- [ ] Persistent experiment history and dashboard
+- [x] JSON report dashboard and run regression comparison
+- [ ] Persistent experiment history
 - [ ] Human annotation and judge calibration
 
 ## Development
